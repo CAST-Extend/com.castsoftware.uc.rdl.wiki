@@ -173,4 +173,4 @@ none
 * Initial version created by Cast UC Community.
 
 ## Version 1.0.1 Release Notes
-* Added pre processor and fixed bugs in language pattern file.
+* Added pre processor and fixed bugs in language pattern file by Labs community.
