@@ -66,7 +66,7 @@ This extension is compatible with the following DBMS servers (hosting the Analys
 
 <a name="configuration"></a>
 # Configuration instructions
-Package the Microsoft RDL Report Source file with .RDL/.RDLC file extensions. 
+Package the Microsoft RDL Report Source file with .RDL file extensions. 
 
 Once registered, this extension is integrated to the normal process of CAST analysis.
 
