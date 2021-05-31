@@ -1,26 +1,42 @@
-Welcome to the RDL-Extension-Description-Page wiki!
+Welcome to the com.castsoftware.uc.rdl wiki!
 
->Target audience: This document is to be used in the use of Extension made available by the Community of CAST Users "RDL Extension" by IT professionals experienced in operating CAST AIP platform for Application analysis.
+>Warning: The Extension described in this document is delivered as-is. This Extension is made available by CAST Labs Community and governed by Open Source License. Please consider all necessary steps to validate and to test the Extension in your environment before using it in production.        
+The extension is published under GNU LGPL v3 open source license
 
 ***
 
->Warning: The Extension described in this document is delivered as-is. This Extension is made available by CAST User Community and governed by Open Source License. Please consider all necessary steps to validate and to test the Extension in your environment before using it in production.
+# Table of content
+- [Introduction](#introduction)
+- [In what situation should you install this extension?](#situation)
+- [CAST AIP versions compatibility](#aipcompatibility)
+- [Supported DBMS servers](#supporteddbms)
+- [Configuration instructions](#configuration)
+- [Operation instructions](#Operation)
+   - [Source preparation and analysis configuration instructions](#preparation)
+   - [Analysis processing](#analysis)
+   - [Checks to be performed upon analysis](#checks)
+- [What results can you expect?](#expect)
+   - [List of custom objects](#objects)
+   - [List of links between custom objects](#links)
+   - [Sample graphical view in Enlighten](#graphical)
+   - [List of quality rules](#rules)
+- [Known issues](#KnownIssues)
+- [Limitations and potential enhancements](#limitations)
+- [Release Notes](#rn)
 
-## AIP Console Compatibility Instruction
- Onboarding apps using UA nor UI profiles is not supported. The reason is identical: the common mechanism of all our analyzers including UA/UI based relies on Analysis Units (AU). As of now Console doesn't allow the creation of such AUs manually. It relies exclusively on Discoverers that create the AU automatically. Discoverers for UA/UI don't exist yet.
-
-# 1. Description
-This Extension analyzes RDL Report files.
+<a name="introduction"></a>
+# Introduction 
+This is an Technology Extension for Microsoft Report Definition Language(SSRS) Language.
 The Extension should be used in the following situation:
 ****The application boundary has RDL Reports and that should be covered for Function point computation.
 
-## 1.1 Version
-The table below indicates the current version of the Extension and history of versions.
-* Version: 1.0.0
-* Date: 15 Sep 2016
-* Key notes: Base version
+Extension is Compatible with AIP Console.
 
-## 1.2 Use Cases
+
+<a name="situation"></a>
+# In what situation should you install this extension?
+If your application contains Microsoft RDL reports and you want to view these object types and their links with other objects, then you should install this extension.
+
 The Extension is covering the following use cases: please indicate here the Use cases of the Extension.
 
 * Technology: RDL
@@ -30,34 +46,33 @@ The Extension is covering the following use cases: please indicate here the Use 
 * Sizing: No
 * Quality: No
 
-# 2. Compatibility
+<a name="aipcompatibility"></a>
+# CAST AIP versions compatibility
 
-## 2.1 CAST AIP Compatibility
-The following table gives the list of CAST AIP configurations where the Extension has been implemented: 
+This extension is compatible with all AIP versions from 8.3.0, and will be also in future versions.
+It relies on UA and end_application to create links between Cobol and IDMS artifacts.  
+Furthermore, it has been tested with:    
+- CAST AIP 8.3.34
 
-|CAST AIP Release   | Has previously worked |  In version of Extension |
-| ------------- | ----------------- |  ------------------ | -------------   |
-| 8.1  | Yes   | Current version (V1.0.0)   |
-| 8.0.x   | Yes   | Current version (V1.0.0)   |
-| 7.3.x   | Yes   | Current version (V1.0.0)   |
-| Quality Rules   | No   | 
+<a name="supporteddbms"></a>
+# Supported DBMS servers
 
-## 2.2 Other Technology Compatibility
-Nothing specific
+This extension is compatible with the following DBMS servers (hosting the Analysis Service):
 
-## 2.3 Recent Implementation
-* Date: November 2016
-* Cast version: 7.3.x
-* Extension version: V1.0.0
-* Key notes: Current version
+| CAST AIP release       | CSS3 | CSS4 | PG on Linux|
+| -----------------------|:----:|:------:|:--------: |
+| All supported releases |   ![Supported](https://github.com/CAST-Extend/resourceALT/blob/master/check.png)  |    ![Supported](https://github.com/CAST-Extend/resourceALT/blob/master/check.png)   |    ![Supported](https://github.com/CAST-Extend/resourceALT/blob/master/check.png)    | 
 
-# 3. Prerequisites and Installation
 
-# 3.1 Prerequisites
-The following table gives the complete list of technical prerequisites to be met before installing the Extension: 
-* An installation of any compatible release of CAST AIP (see table above)
+<a name="configuration"></a>
+# Configuration instructions
+Package the Microsoft RDL Report Source file with .RDL/.RDLC file extensions. 
 
-## 3.2. Installation Instructions
+Once registered, this extension is integrated to the normal process of CAST analysis.
+
+<a name="operation"></a>
+# Operation instructions
+
 * Download the extension from CAST Extension Downloader
   * The CAST Extension Downloader is provided along with the CAST Installation
 * Install with CAST Server Manager
@@ -82,77 +97,80 @@ Simply right click the "combined group" schema and then select Manage Extensions
   * Click to Proceed to start the installation
   * On completion of the CAST schema installation process, your chosen extensions will also have been installed
 
-# 4. How to Use
 
-## 4.1 Features and Environment
-Package and deliver your application (that includes source code which uses Report Definition Language (RDL)) in the exact same way as you do for other extensions. Once the extension is installed, no further configuration changes are required before you can package your source code. Analyze your delivered application RDL source code in the CAST Management Studio by creating a user defined UA job by Selecting RDL from the technology list. 
- 
-## 4.2 Analysis Strategy
-To analyze RDL files Create a user defined UA job by Selecting RDL from the technology list. 
+<a name="preparation"></a>
+## Source preparation and analysis configuration instructions
 
-## 4.3 Extension of Technology Coverage, with UA/UI
-In case of UA/UI, the Extension is extending technology coverage for CAST operations. The specifics below indicate how to operate such Extension.
-
-### Packaging and delivering source code of specific technology
 The following points indicate how to extract source code, give instructions for source code delivery, all elements that are to be given to a technology Subject Matter Expert who has access and authorizations to source code repositories.
 
-|Source code type   | Required extension |  Mandatory/Optional   | Comments   |
+
+The source code for RDL Report files need to be delivered with the following file extensions:
+
+|Source Code Type   | Required Extension |  Mandatory/Optional | Comments   |
 | ------------- | ----------------- |  ------------------ | -------------   |
-| RDL file   | *.rdl   | Mandatory   | RDL is a file extension for an XML file used Microsoft SQL Server reporting services   |
+| Microsoft Report Definition Language| *.RDL       | Mandatory   | 1 report per file   |
 
-### Pre-processors for UAs/UIs
-No preprocessing required
+<a name="analysis"></a>
+## Analysis processing
 
-### Analyzing source code of specific technology
-TCC entry point is 'RDL Report'
+Analyze your delivered application source code in the CAST Management Studio using a User Defined UA Job by Selecting RDL from the technology list.
 
-## 4.4 Documentation History
-Not additional information is available 
+<a name="checks"></a>
+## Checks to be performed upon analysis
 
-# 5. What results can be expected
-Once the Extension has been used in the CAST AIP analysis/snapshot process, this sections describes the typical outputs, results that can be expected, depending on the extension type. It present, the typical outputs, objects and links in case of extension of technology coverage that can be displayed in CAST Enlighten.
+Once the Extension has been used in the CAST AIP analysis/snapshot process, this sections describes the typical outputs, results that can be expected, depending on the extension type. It present, the typical outputs, objects and links in case of extension of technology coverage that can be displayed in CAST Enlighten
 
-## 5.1 Outputs
-Once the analysis/snapshot generation has completed with the preprocessed code. The following objects, links will be available in CAST Enlighten/TCC.
-
-## 5.2 Objects
-* RDL Query
-* RDL Dataset
-* RDL Datasets
-* RDL Report
-* RDL Project
-
-This translates to the following in CAST Enlighten:
-
-## 5.3 Links
-No additional information is available
-
-## 5.4 Quality Rules
-No Quality model
-
-# 6. Known Limitations
-Nothing specific 
-
-## 6.1 Limitations
-This extension can be used only for FP analysis
-
-## 6.2 Possible Evolutions
-No planned activities
-
-# 7. Components Present in the Package
-The following list indicates all the elements/components of the technical package.
-* RDLMetaModel.xml : This file contains information that the Universal Analyzer uses when analyzing the source code of your language - this includes:
-  * Object definition (what objects will be identified, will they be stored in the CAST Analysis Service, can they be displayed in CAST Enlighten…)
-  * Link definition (what links will be identified, will they be stored in the CAST Analysis Service, can they be displayed in CAST Enlighten…)
-* RDLLanguagePattern.xml : This file contains the information about how to actually analyze the language. To define how to analyze a language, you need to define the following elements in the file:
-  * Where the language starts/stops in a file; useful when several languages are mixed together in a file
-  * How comments are defined
-  * How strings are defined
-  * All the reserved keywords
-  * All the types of objects and the patterns used to find these objects in the source code
-  * Embedded SQL (if it exists) start and end tags
-
-# 8. Version of Documentation Used
-Version 2.1 of "Extension - Template description page" is used for this document.
+1. Read the UA log
+See messages prefixed by [com.castsoftware.uc.rdl]
 
 
+
+<a name="expect"></a>
+# What results can you expect?
+
+<a name="objects"></a>
+##  List of custom objects
+
+The following objects will be displayed in CAST Enlighten.
+
+|Object ID |Object Type   | Description |  
+| -------------| ------------- | ----------------- | 
+|2002010004|RDLReport|RDL Report|
+|2002010005|RDLDatasets|RDL Datasets|
+|2002010006|RDLDataset|RDL Dataset|
+|2002010007|RDLQuery|RDL Query|
+
+This translates to the following in CAST Enlighten: 
+
+<a name="links"></a>
+## List of links between custom objects
+NA
+
+<a name="graphical"></a>
+## Sample graphical view in Enlighten
+![Language Links](https://github.com/CAST-Extend/com.castsoftware.labs.idms.db/blob/master/Flow.JPG)
+
+
+<a name="rules"></a>
+## List of quality rules
+none
+
+
+<a name="knownIssues"></a>
+# Known issues
+
+- none
+
+<a name="limitations"></a>
+# Limitations and potential enhancements
+
+- none
+
+<a name="rn"></a>
+# Release Notes
+
+## Version 1.0.0 Release Notes
+* Initial version created by Cast UC Community.
+
+## Version 1.0.1 Release Notes
+* Added pre processor and fixed bugs in language pattern file.
