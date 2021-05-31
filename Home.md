@@ -148,7 +148,7 @@ NA
 
 <a name="graphical"></a>
 ## Sample graphical view in Enlighten
-![Language Links](https://github.com/CAST-Extend/com.castsoftware.labs.idms.db/blob/master/Flow.JPG)
+![Language Links](https://raw.githubusercontent.com/CAST-Extend/com.castsoftware.uc.rdl/master/RDL%20REPORT%20OBJECTS.JPG)
 
 
 <a name="rules"></a>
