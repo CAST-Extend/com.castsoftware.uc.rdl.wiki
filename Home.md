@@ -50,7 +50,7 @@ The Extension is covering the following use cases: please indicate here the Use 
 # CAST AIP versions compatibility
 
 This extension is compatible with all AIP versions from 8.3.0, and will be also in future versions.
-It relies on UA and end_application to create links between Cobol and IDMS artifacts.  
+It relies on UA.  
 Furthermore, it has been tested with:    
 - CAST AIP 8.3.34
 
