@@ -113,7 +113,7 @@ The source code for RDL Report files need to be delivered with the following fil
 <a name="analysis"></a>
 ## Analysis processing
 
-Analyze your delivered application source code in the CAST Management Studio using a User Defined UA Job by Selecting RDL from the technology list.
+Analyze your delivered application source code in the CAST Management Studio/AIP Console using a User Defined UA Job by Selecting RDL from the technology list.
 
 <a name="checks"></a>
 ## Checks to be performed upon analysis
