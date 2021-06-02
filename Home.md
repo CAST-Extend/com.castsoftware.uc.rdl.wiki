@@ -174,3 +174,6 @@ none
 
 ## Version 1.0.1 Release Notes
 * Added pre processor and fixed bugs in language pattern file by Labs community.
+
+## Version 1.0.2 Release Notes
+* Create link between RDLQuery object and DB Object
