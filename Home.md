@@ -177,3 +177,6 @@ none
 
 ## Version 1.0.2 Release Notes
 * Fixed a bug on pattern for RDL Datasets object
+
+## Version 1.0.3 Release Notes
+* RDL SQL Query object is detected and linked to DB object. Quality rules are also computed on RDL SQL QUery objects.
