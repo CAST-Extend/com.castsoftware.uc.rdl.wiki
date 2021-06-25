@@ -151,6 +151,7 @@ NA
 ## Sample graphical view in Enlighten
 ![Language Links](https://raw.githubusercontent.com/CAST-Extend/com.castsoftware.uc.rdl/master/RDL%20REPORT%20OBJECTS.JPG)
 ![Language Links1](https://github.com/CAST-Extend/com.castsoftware.uc.rdl/blob/master/RDLSQLQueryToDB.JPG)
+![Language Links2](https://github.com/CAST-Extend/com.castsoftware.uc.rdl/blob/master/MetricsComputation.JPG)
 
 
 <a name="rules"></a>
