@@ -139,6 +139,7 @@ The following objects will be displayed in CAST Enlighten.
 |2002010005|RDLDatasets|RDL Datasets|
 |2002010006|RDLDataset|RDL Dataset|
 |2002010007|RDLQuery|RDL Query|
+|2002010008|RDLSQLQuery|RDLSQLQuery|
 
 This translates to the following in CAST Enlighten: 
 
@@ -149,6 +150,7 @@ NA
 <a name="graphical"></a>
 ## Sample graphical view in Enlighten
 ![Language Links](https://raw.githubusercontent.com/CAST-Extend/com.castsoftware.uc.rdl/master/RDL%20REPORT%20OBJECTS.JPG)
+![Language Links1](https://github.com/CAST-Extend/com.castsoftware.uc.rdl/blob/master/RDLSQLQueryToDB.JPG)
 
 
 <a name="rules"></a>
