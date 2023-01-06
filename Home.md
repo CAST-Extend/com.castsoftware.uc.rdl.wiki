@@ -44,7 +44,7 @@ The Extension is covering the following use cases: please indicate here the Use 
 * KD: Yes
 * FP count: Yes
 * Sizing: No
-* Quality: No
+* Quality: Yes
 
 <a name="aipcompatibility"></a>
 # CAST AIP versions compatibility
