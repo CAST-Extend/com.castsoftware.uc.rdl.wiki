@@ -139,7 +139,6 @@ The following objects will be displayed in CAST Enlighten.
 |2002010005|RDLDatasets|RDL Datasets|
 |2002010006|RDLDataset|RDL Dataset|
 |2002010007|RDLQuery|RDL Query|
-|2002010008|RDLSQLQuery|RDLSQLQuery|
 
 This translates to the following in CAST Enlighten: 
 
@@ -187,3 +186,7 @@ none
 
 ## Version 1.0.4 Release Notes
 Fixed bug on RDLSQLQUERY object
+
+
+## Version 1.0.5 Release Notes
+Fixed bug on RDLQUERY object
