@@ -183,10 +183,5 @@ none
 ## Version 1.0.3 Release Notes
 * RDL SQL Query object is detected and linked to DB object. Quality rules are also computed on RDL SQL QUery objects.
 
-
 ## Version 1.0.4 Release Notes
-Fixed bug on RDLSQLQUERY object
-
-
-## Version 1.0.5 Release Notes
 Fixed bug on RDLQUERY object
