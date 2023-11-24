@@ -185,3 +185,6 @@ none
 
 ## Version 1.0.4 Release Notes
 Fixed bug on RDLQUERY object
+
+## Version 1.0.5 Release Notes
+Fixed issue in preprocessor
