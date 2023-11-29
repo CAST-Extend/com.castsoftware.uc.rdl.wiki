@@ -144,7 +144,11 @@ This translates to the following in CAST Enlighten: 
 
 <a name="links"></a>
 ## List of links between custom objects
-NA
+|Caller object|Calle Object   | Link Type|  
+| -------------| ------------- | ----------------- | 
+|RDL Report Object|RDL Datasets|CallLink|
+|RDL Datasets Object|RDL Dataset|CallLink|
+|RDL Dataset Object|RDL Query|CallLink|
 
 <a name="graphical"></a>
 ## Sample graphical view in Enlighten
@@ -188,3 +192,6 @@ Fixed bug on RDLQUERY object
 
 ## Version 1.0.5 Release Notes
 Fixed issue in preprocessor
+
+## Version 1.0.6 Release Notes
+created calllinks to rdldatasets/rdldataset/rdlquery objects.
